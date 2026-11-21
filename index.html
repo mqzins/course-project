@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water You Doing Saipan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <button id="menu-button" type="button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true">
+    ☰
+  </button>
+  <aside id="sidebar">
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html#purpose">Purpose</a>
+      <a class="find-spot" href="find-a-spot.html">Find a Spot</a>
+    </nav>
+    <div class="site-list" aria-label="Choose a dive site" role="group">
+      <button type="button" aria-pressed="true">Site 1</button>
+      <button type="button" aria-pressed="false">Site 2</button>
+      <button type="button" aria-pressed="false">Site 3</button>
+      <button type="button" aria-pressed="false">Site 4</button>
+      <button type="button" aria-pressed="false">Site 5</button>
+    </div>
+  </aside>
+  <main>
+    <h1>Water You Doing Saipan</h1>
+    <iframe
+      class="saipan-map"
+      title="Satellite map of Saipan"
+      src="https://maps.google.com/maps?q=15.19,145.75&amp;t=k&amp;z=11&amp;output=embed"
+      allowfullscreen>
+    </iframe>
+    <section class="site-info" aria-label="Selected dive site">
+      <div aria-live="polite">
+        <h2 id="site-title">Site 1 </h2>
+        <p id="site-description">tbd</p>
+      </div>
+      <div class="photo-grid" aria-label="Dive site photo placeholders">
+        <div class="photo-box">Photo 1</div>
+        <div class="photo-box">Photo 2</div>
+        <div class="photo-box">Photo 3</div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const menuButton = document.querySelector("#menu-button");
+    const sidebar = document.querySelector("#sidebar");
+    const siteButtons = document.querySelectorAll(".site-list button");
+    const siteTitle = document.querySelector("#site-title");
+    const siteDescription = document.querySelector("#site-description");
+
+    function setSidebar(open) {
+      sidebar.hidden = !open;
+      menuButton.setAttribute("aria-expanded", String(open));
+    }
+
+    setSidebar(window.innerWidth > 600);
+
+    menuButton.addEventListener("click", function () {
+      setSidebar(sidebar.hidden);
+    });
+
+    const sites = [
+      {
+        name: "Spotlight",
+        description: "tbd"
+      },
+      {
+        name: "Site 2",
+        description: "tbd"
+      },
+      {
+        name: "Site 3 Beach",
+        description: "tbd"
+      },
+      {
+        name: "Site 4",
+        description: "tbd"
+      },
+      {
+        name: "Site 5",
+        description: "tbd"
+      }
+    ];
+
+    siteButtons.forEach(function (button, index) {
+      button.addEventListener("click", function () {
+        const site = sites[index];
+        siteTitle.textContent = site.name;
+        siteDescription.textContent = site.description;
+
+        siteButtons.forEach(function (item) {
+          item.setAttribute("aria-pressed", "false");
+        });
+
+        button.setAttribute("aria-pressed", "true");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+.home-page {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  font-family: Arial, sans-serif;
+  color: #151515;
+  background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+}
+#menu-button {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 28px;
+  cursor: pointer;
+  
+}
+.home-page aside {
+  width: 155px;
+  flex-shrink: 0;
+  padding: 76px 14px 20px;
+  border-right: 2px solid #285e59;
+}
+.home-page aside[hidden] {
+  display: none;
+}
+.home-page nav,
+.site-list {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+.home-page nav a,
+.site-list button {
+  padding: 7px 8px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.home-page nav a:hover,
+.site-list button:hover {
+  text-decoration: underline;
+}
+.site-list {
+  margin-top: 6px;
+}
+.site-list button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.site-list button[aria-pressed="true"] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.home-page main {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  padding: 24px 5%;
+}
+.home-page h1 {
+  margin: 0 0 24px;
+  padding: 0 36px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.home-page .saipan-map {
+  display: block;
+  width: 100%;
+  height: 52vh;
+  min-height: 300px;
+  border: 3px solid #285e59;
+  border-radius: 12px;
+}
+.site-info {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+.site-info h2 {
+  margin: 0;
+}
+.site-info p {
+  margin-top: 8px;
+}

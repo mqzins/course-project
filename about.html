@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | WaterYouDoingSaipan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <button id="menu-button" type="button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true">
+    ☰
+  </button>
+  <aside id="sidebar">
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html#purpose">Purpose</a>
+      <a class="find-spot" href="find-a-spot.html">Find a Spot</a>
+    </nav>
+  </aside>
+  <script>
+    const menuButton = document.querySelector("#menu-button");
+    const sidebar = document.querySelector("#sidebar");
+
+    function setSidebar(open) {
+      sidebar.hidden = !open;
+      menuButton.setAttribute("aria-expanded", String(open));
+    }
+
+    setSidebar(window.innerWidth > 600);
+
+    menuButton.addEventListener("click", function () {
+      setSidebar(sidebar.hidden);
+    });
+  </script>
+  <main>
+    <h1>About the guide</h1>
+    <p>My experience from every dive I've been to</p>
+    <p>Diving can get expensive. I wanted visitors to be able to compare what they might see before deciding where to spend their time and money.</p>
+  </main>
+</body>
+</html>
