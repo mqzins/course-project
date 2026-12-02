@@ -2,104 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Water You Doing Saipan</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/home-hero.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="js/dive-map.js" defer></script>
 </head>
-<body class="home-page">
-  <button id="menu-button" type="button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true">
+<body class="home-page" data-sidebar-start-closed>
+  <button id="menu-button" type="button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true" hidden>
     ☰
   </button>
   <aside id="sidebar">
     <nav aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="about.html#purpose">Purpose</a>
-      <a class="find-spot" href="find-a-spot.html">Find a Spot</a>
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="find-a-spot.html">Find a Spot</a></li>
+        <li><a href="media.html">Dive Media</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
     </nav>
-    <div class="site-list" aria-label="Choose a dive site" role="group">
-      <button type="button" aria-pressed="true">Site 1</button>
-      <button type="button" aria-pressed="false">Site 2</button>
-      <button type="button" aria-pressed="false">Site 3</button>
-      <button type="button" aria-pressed="false">Site 4</button>
-      <button type="button" aria-pressed="false">Site 5</button>
-    </div>
   </aside>
   <main>
-    <h1>Water You Doing Saipan</h1>
-    <iframe
-      class="saipan-map"
-      title="Satellite map of Saipan"
-      src="https://maps.google.com/maps?q=15.19,145.75&amp;t=k&amp;z=11&amp;output=embed"
-      allowfullscreen>
-    </iframe>
-    <section class="site-info" aria-label="Selected dive site">
-      <div aria-live="polite">
-        <h2 id="site-title">Site 1 </h2>
-        <p id="site-description">tbd</p>
+    <header class="home-hero">
+      <img class="home-hero-photo" src="images/59eb8d5d-9ac6-4cbd-8da1-2b06ff2a3d1f.JPG" alt="">
+      <h1>Water You Doing Saipan</h1>
+      <p class="intro">Explore Saipan’s dive sites and compare what you might see at each one.</p>
+    </header>
+    <div class="home-content">
+      <p class="home-story">From the shore, you can see where Saipan’s water changes from turquoise to deep blue. Scuba diving lets you see what’s underneath those colors. You hear your own breathing as you follow the edge of a reef, and when you slow down, you start to notice things you would have swum right past, like a small fish peeking out from a coral head. At some spots, even sunlight looks different when you’re underwater looking out through a blue opening in the rock. That’s what I love about diving here. You can even grow up on Saipan, know its beaches by heart, and still find a whole side of the island you’ve barely explored.</p>
+      <div class="gallery home-photos">
+        <img src="images/wing-beach-home.jpg" width="540" height="960" loading="lazy"
+          alt="Two divers hover at different heights in a blue opening between the rock walls.">
+        <img src="images/ice-cream-home.jpg" width="540" height="960" loading="lazy"
+          alt="Three divers and yellow-and-white fish move above the reef under a sunlit surface.">
       </div>
-      <div class="photo-grid" aria-label="Dive site photo placeholders">
-        <div class="photo-box">Photo 1</div>
-        <div class="photo-box">Photo 2</div>
-        <div class="photo-box">Photo 3</div>
+      <div class="intro">
+        <h2>Explore just a few of our wonderful options</h2>
+        <a class="button-link" href="find-a-spot.html">Find Spots</a>
       </div>
-    </section>
+      <div id="dive-map" role="region" aria-label="Satellite map of Saipan dive sites"></div>
+    </div>
   </main>
-  <script>
-    const menuButton = document.querySelector("#menu-button");
-    const sidebar = document.querySelector("#sidebar");
-    const siteButtons = document.querySelectorAll(".site-list button");
-    const siteTitle = document.querySelector("#site-title");
-    const siteDescription = document.querySelector("#site-description");
-
-    function setSidebar(open) {
-      sidebar.hidden = !open;
-      menuButton.setAttribute("aria-expanded", String(open));
-    }
-
-    setSidebar(window.innerWidth > 600);
-
-    menuButton.addEventListener("click", function () {
-      setSidebar(sidebar.hidden);
-    });
-
-    const sites = [
-      {
-        name: "Spotlight",
-        description: "tbd"
-      },
-      {
-        name: "Site 2",
-        description: "tbd"
-      },
-      {
-        name: "Site 3 Beach",
-        description: "tbd"
-      },
-      {
-        name: "Site 4",
-        description: "tbd"
-      },
-      {
-        name: "Site 5",
-        description: "tbd"
-      }
-    ];
-
-    siteButtons.forEach(function (button, index) {
-      button.addEventListener("click", function () {
-        const site = sites[index];
-        siteTitle.textContent = site.name;
-        siteDescription.textContent = site.description;
-
-        siteButtons.forEach(function (item) {
-          item.setAttribute("aria-pressed", "false");
-        });
-
-        button.setAttribute("aria-pressed", "true");
-      });
-    });
-  </script>
 </body>
 </html>

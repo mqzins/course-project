@@ -3,41 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | WaterYouDoingSaipan</title>
-  <link rel="stylesheet" href="style.css">
+  <title>About | Water You Doing Saipan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
-<body class="home-page">
-  <button id="menu-button" type="button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true">
+<body>
+  <button id="menu-button" type="button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true" hidden>
     ☰
   </button>
   <aside id="sidebar">
     <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="about.html#purpose">Purpose</a>
-      <a class="find-spot" href="find-a-spot.html">Find a Spot</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-a-spot.html">Find a Spot</a></li>
+        <li><a href="media.html">Dive Media</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
     </nav>
   </aside>
-  <script>
-    const menuButton = document.querySelector("#menu-button");
-    const sidebar = document.querySelector("#sidebar");
-
-    function setSidebar(open) {
-      sidebar.hidden = !open;
-      menuButton.setAttribute("aria-expanded", String(open));
-    }
-
-    setSidebar(window.innerWidth > 600);
-
-    menuButton.addEventListener("click", function () {
-      setSidebar(sidebar.hidden);
-    });
-  </script>
-  <main>
+  <main class="about-page">
     <h1>About the guide</h1>
-    <p>My experience from every dive I've been to</p>
-    <p>Diving can get expensive. I wanted visitors to be able to compare what they might see before deciding where to spend their time and money.</p>
+    <p>Every dive I’ve been on around Saipan has given me something different to remember. Sometimes it’s the way sunlight comes through an opening in the rock. Other times it’s a fish I almost swam past. Those are the details I’d want to hear about if I were picking a dive spot for the first time.</p>
+    <p>Diving can get expensive, especially when you have to choose just one or two spots during a visit. I made Water You Doing Saipan to share my experiences and give you a way to compare five dive sites before deciding where to spend your time and money. Maybe you’re hoping to photograph the blue openings at the Grotto, or maybe you’d enjoy watching reef fish at Ice Cream. Every dive is a little different, but I hope this guide helps you find a spot that makes you think, “That’s what I came to Saipan to see.”</p>
   </main>
 </body>
 </html>

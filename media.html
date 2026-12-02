@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dive Media | Water You Doing Saipan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <button id="menu-button" type="button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true" hidden>
+    ☰
+  </button>
+  <aside id="sidebar">
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-a-spot.html">Find a Spot</a></li>
+        <li><a href="media.html" aria-current="page">Dive Media</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main>
+    <h1>Dive Media</h1>
+    <section>
+      <h2>Dive videos</h2>
+      <div class="gallery video-gallery">
+        <article id="wing-beach-video">
+          <h3><a href="find-a-spot.html#wing-beach">Wing Beach</a></h3>
+          <p>Two divers move through a gap between steep rock walls.</p>
+          <video controls playsinline preload="none" poster="images/wing-beach-still.jpg"
+            width="360" height="640" aria-label="Wing Beach dive video">
+            <source src="media/wing-beach.mp4" type="video/mp4">
+            <a href="media/wing-beach.mp4">Open the Wing Beach video</a>
+          </video>
+        </article>
+        <article id="ice-cream-video">
+          <h3><a href="find-a-spot.html#ice-cream">Ice Cream</a></h3>
+          <p>Yellow and white reef fish swim around divers above the coral.</p>
+          <video controls playsinline preload="none" poster="images/ice-cream-still.jpg"
+            width="360" height="640" aria-label="Ice Cream dive video">
+            <source src="media/ice-cream.mp4" type="video/mp4">
+            <a href="media/ice-cream.mp4">Open the Ice Cream video</a>
+          </video>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>Dive photos</h2>
+      <h3><a href="find-a-spot.html#grotto">The Grotto</a></h3>
+      <div class="gallery">
+        <img src="images/grotto-1.JPG" width="3703" height="3240" loading="lazy"
+          alt="A diver in a blue graduation gown and black cap beneath the surface.">
+        <img src="images/grotto-2.JPG" width="5568" height="4872" loading="lazy"
+          alt="A diver in a blue graduation gown reaching for a cap above the rocky floor of the Grotto.">
+        <img src="images/grotto-3.JPG" width="5130" height="4073" loading="lazy"
+          alt="A person in a blue gown holds a graduation cap above the water under a rock overhang.">
+      </div>
+      <h3><a href="find-a-spot.html#spotlight">Spotlight</a></h3>
+      <div class="gallery">
+        <img src="images/spotlight-1.jpg" width="1326" height="1989" loading="lazy"
+          alt="A beam of sunlight falls on a scuba diver inside the dark Spotlight cavern.">
+        <img src="images/spotlight-2.JPG" width="1365" height="2048" loading="lazy"
+          alt="Two scuba divers face each other beneath the shaft of light.">
+        <img src="images/DSC00224-2.JPG" width="1365" height="2048" loading="lazy"
+          alt="Two divers extend their arms beneath a bright opening in the cavern ceiling.">
+      </div>
+      <h3><a href="find-a-spot.html#naftan">Naftan</a></h3>
+      <div class="gallery">
+        <img src="images/naftan.jpeg" width="896" height="1024" loading="lazy"
+          alt="Layers of coral cover a steep reef slope at Naftan.">
+        <img src="images/naftan.JPG" width="2160" height="3840" loading="lazy"
+          alt="A scuba diver hovers over the Naftan reef with small yellow and orange balls around them.">
+      </div>
+    </section>
+    <section>
+      <h2>Five spots in under a minute</h2>
+      <!-- Save your recording as media/saipan-guide.m4a, then uncomment this player. -->
+      <!-- <audio controls preload="metadata" src="media/saipan-guide.m4a"></audio> -->
+      <details>
+        <summary>Read the transcript</summary>
+        <p>Welcome to Water You Doing Saipan. At the Grotto, look for blue light coming through the cavern openings. At Spotlight, sunlight enters from above. Wing Beach is known for cracks and ledges in the reef. Ice Cream gets its name from a rounded coral mound, and Naftan is known for its steep reef wall. Open Find a Spot to compare all five.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
