@@ -304,13 +304,6 @@ textarea {
 form button {
   justify-self: start;
 }
-.confirmation {
-  display: none;
-}
-.confirmation:target {
-  display: block;
-  font-weight: bold;
-}
 @media (max-width: 650px) {
   #menu-button {
     position: fixed;
@@ -348,8 +341,7 @@ form button {
     overflow-wrap: anywhere;
   }
   .spot,
-  .video-gallery article,
-  .confirmation {
+  .video-gallery article {
     scroll-margin-top: 68px;
   }
 }
